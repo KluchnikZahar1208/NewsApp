@@ -1,0 +1,32 @@
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+@model NewsApp.Application.DTOs.ChangeNewsImageDto
+
+<h2>@Localizer["PageTitle"]</h2>
+
+<form asp-action="ChangeImage" asp-controller="Admin" method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label class="form-label">@Localizer["CurrentImageLabel"]:</label><br />
+        <img src="@Model.ImageUrl" asp-append-version="true" alt="@Localizer["CurrentImageLabel"]"
+             class="img-fluid mb-3" style="max-width: 400px; border-radius: 8px;" />
+    </div>
+
+    <div class="mb-3">
+        <label for="newImage" class="form-label">@Localizer["NewImageLabel"]:</label>
+        <input type="file" id="newImage" name="NewImage" class="form-control" accept="image/*" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">@Localizer["SaveButton"]</button>
+    <a asp-action="Index" asp-controller="Admin" class="btn btn-secondary">@Localizer["CancelButton"]</a>
+</form>
+
+<script>
+document.getElementById('newImage').addEventListener('change', function (e) {
+    const preview = document.querySelector('img');
+    const file = e.target.files[0];
+    if (file) {
+        preview.src = URL.createObjectURL(file);
+    }
+});
+</script>

@@ -1,0 +1,20 @@
+﻿@model NewsApp.Web.Models.ErrorViewModel
+@{
+    ViewData["Title"] = "Ошибка";
+}
+
+<h1 class="text-danger">Произошла ошибка</h1>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <h4>@Model.ErrorMessage</h4>
+}
+
+@if (Model.ShowRequestId)
+{
+    <p>
+        <strong>ID запроса:</strong> <code>@Model.RequestId</code>
+    </p>
+}
+
+<p>Попробуйте вернуться <a href="/">на главную страницу</a>.</p>

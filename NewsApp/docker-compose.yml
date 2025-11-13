@@ -1,0 +1,67 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: newsapp-postgres
+    depends_on:
+      - ollama
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: newsapp_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - newsapp-network
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    restart: always
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - newsapp-network
+    entrypoint: >
+      sh -c "
+        ollama serve & 
+        sleep 5 &&
+        if ! ollama list | grep -q 'llama3.1'; then
+          echo '⚙️ Installing llama3.1 model...'
+          ollama pull llama3.1
+        else
+          echo '✅ Model llama3.1 already installed.'
+        fi &&
+        wait
+      "
+
+  newsapp:
+    build:
+      context: .
+      dockerfile: ./NewsApp.Web/Dockerfile
+    container_name: newsapp-web
+    depends_on:
+      - postgres
+      - ollama
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Development"
+      ConnectionStrings__DefaultConnection: "Host=postgres;Port=5432;Database=newsapp_db;Username=postgres;Password=postgres"
+      OLLAMA__URL: "http://ollama:11434"
+    ports:
+      - "8080:8080"
+    networks:
+      - newsapp-network
+
+networks:
+  newsapp-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  ollama_data:

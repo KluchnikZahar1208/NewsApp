@@ -1,0 +1,47 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+@model IEnumerable<NewsApp.Application.DTOs.NewsDto>
+
+@{
+    ViewData["Title"] = Localizer["Title"];
+}
+
+<h2 class="mb-4">@Localizer["Header"]</h2>
+
+<div class="container">
+    @if (!Model.Any())
+    {
+        <p class="text-muted">@Localizer["NoNews"]</p>
+    }
+    else
+    {
+        @foreach (var news in Model)
+        {
+            <div class="card mb-4 shadow-sm">
+                <div class="row g-0">
+                    <div class="col-md-4">
+                        <img src="@news.ImageUrl"
+                             class="img-fluid rounded-start"
+                             alt="@news.Title"
+                             style="object-fit: cover; height: 100%; width: 100%;" />
+                    </div>
+
+                    <div class="col-md-8 d-flex flex-column">
+                        <div class="card-body flex-grow-1">
+                            <h4 class="card-title mb-2">@news.Title</h4>
+                            <p class="card-text text-muted">@news.Subtitle</p>
+                        </div>
+
+                        <div class="card-footer bg-white border-0 p-0">
+                            <a href="@Url.Action("Details", "News", new { id = news.TranslationId })"
+                               class="btn btn-primary w-100 rounded-0"
+                               style="height: 50px;">
+                                @Localizer["ReadMore"]
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>

@@ -1,0 +1,69 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Microsoft.Extensions.Localization
+@inject IViewLocalizer Localizer
+@model IEnumerable<NewsApp.Application.DTOs.NewsDto>
+
+@{
+    ViewData["Title"] = Localizer["PageTitle"];
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">@Localizer["Header"]</h2>
+    <a class="btn btn-success" href="/Admin/Create">
+        <i class="bi bi-plus-lg"></i> @Localizer["AddNewsButton"]
+    </a>
+</div>
+
+<div class="container">
+    @foreach (var news in Model)
+    {
+        <div class="card mb-4 shadow-sm">
+            <div class="row g-0">
+                <div class="col-md-4">
+                    <img src="@news.ImageUrl"
+                         class="img-fluid rounded-start"
+                         alt="@news.Title"
+                         asp-append-version="true"
+                         style="object-fit: cover; height: 100%; width: 100%;" />
+                </div>
+
+                <div class="col-md-8 d-flex flex-column">
+                    <div class="card-body flex-grow-1">
+                        <h4 class="card-title mb-2">@news.Title</h4>
+                        <p class="card-text text-muted">@news.Subtitle</p>
+                        <p class="card-text text-muted" style="font-style: italic;">@news.Text</p>
+                    </div>
+
+                    <div class="card-footer bg-white border-0 p-0">
+                        <div class="d-flex">
+                            <a href="@Url.Action("Details", "Admin", new { id = news.TranslationId })"
+                               class="btn btn-primary flex-fill rounded-0" style="height: 50px;">
+                                @Localizer["DetailsButton"]
+                            </a>
+                            <a href="@Url.Action("Edit", "Admin", new { id = news.TranslationId })"
+                               class="btn btn-warning flex-fill rounded-0" style="height: 50px;">
+                                @Localizer["EditButton"]
+                            </a>
+                            <a href="@Url.Action("Delete", "Admin", new { id = news.Id })"
+                               class="btn btn-danger flex-fill rounded-0" style="height: 50px;">
+                                @Localizer["DeleteButton"]
+                            </a>
+                            <a href="@Url.Action("ChangeImage", "Admin", new { id = news.Id })"
+                               class="btn btn-success flex-fill rounded-0" style="height: 50px;">
+                                @Localizer["ChangeImageButton"]
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-secondary mt-4" role="alert">
+        @Localizer["NoNewsMessage"]
+        <a href="/Admin/Create" class="alert-link">@Localizer["AddFirstNewsLink"]</a>.
+    </div>
+}

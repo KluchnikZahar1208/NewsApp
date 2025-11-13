@@ -1,0 +1,32 @@
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+@model NewsApp.Application.DTOs.NewsDto
+
+@{
+    ViewData["Title"] = Localizer["PageTitle"];
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm border-0">
+        <img src="@Model.ImageUrl"
+             alt="@Model.Title"
+             class="card-img-top"
+             style="object-fit: cover; max-height: 400px;" />
+
+        <div class="card-body">
+            <h2 class="card-title mb-3">@Model.Title</h2>
+
+            <h5 class="text-muted mb-4">@Model.Subtitle</h5>
+
+            <p class="card-text" style="white-space: pre-line; line-height: 1.6;">
+                @Model.Text
+            </p>
+        </div>
+
+        <div class="card-footer bg-white border-0 text-end">
+            <a href="@Url.Action("Index", "Admin")"
+               class="btn btn-secondary px-4">
+                @Localizer["BackButton"]
+            </a>
+        </div>
+    </div>
+</div>
